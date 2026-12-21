@@ -53,7 +53,7 @@ const lessonsData = {
             { id: 12, title: "Урок 12. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
             { id: 13, title: "Урок 13. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
             { id: 14, title: "Урок 14. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
-            { id: 15, title: "Урок 15. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
+            { id: 15, title: "Урок 15. Мини-игры", url: "https://docs.google.com/presentation/d/e/2PACX-1vQVjk93A0knAc5fSX6WV1c2446eV_O8nM4cL7mEdXx0C0RHyUpQLlCdZxHq_NQr7ZFXETMuWA_g7x3a/pub?start=false&loop=false&delayms=3000" },
             { id: 16, title: "Урок 16. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
             { id: 17, title: "Урок 17. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },
             { id: 18, title: "Урок 18. НЕТ ЗАДАНИЯ", url: "https://example.com/robot8-1" },

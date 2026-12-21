@@ -3,42 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Билим-код. Мидл</title>
-    <!-- Иконки FontAwesome и шрифт Nunito -->
+    <title>Билим-код. Начальные классы</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1><i class="fa-solid fa-graduation-cap"></i> Учебный Портал</h1>
-        <p>Выберите предмет и класс для доступа к материалам урока</p>
+    <header class="hero">
+        <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> Билим-код • Начальная школа</div>
+        <h1><i class="fa-solid fa-rocket"></i> Учебный Портал</h1>
+        <p>Выбирай предмет, класс и открывай задания урока!</p>
     </header>
 
     <div class="container">
         <!-- Навигационные крошки -->
-        <div class="breadcrumbs">
+        <div class="breadcrumbs" aria-label="Шаги">
             <span id="bc-subject" class="active"><i class="fa-solid fa-book"></i> Предмет</span>
             <i class="fa-solid fa-chevron-right"></i>
             <span id="bc-class"><i class="fa-solid fa-users"></i> Класс</span>
             <i class="fa-solid fa-chevron-right"></i>
-            <span id="bc-pass"><i class="fa-solid fa-key"></i> Доступ</span>
+            <span id="bc-pass"><i class="fa-solid fa-key"></i> Код</span>
             <i class="fa-solid fa-chevron-right"></i>
             <span id="bc-lessons"><i class="fa-solid fa-list-check"></i> Уроки</span>
         </div>
 
         <!-- ШАГ 1: Выбор предмета -->
         <div id="step-1" class="step-page active">
-            <h2>Выберите предмет</h2>
+            <h2>Шаг 1. Что будем изучать?</h2>
+            <p class="step-hint">Нажми на нужную карточку</p>
             <div class="grid">
-                <div class="card-btn" onclick="selectSubject('Цифровая грамотность', 'fa-laptop-code')">
-                    <i class="fa-solid fa-laptop-code"></i>
+                <div class="card-btn card-digital" onclick="selectSubject('Цифровая грамотность', 'fa-laptop-code')">
+                    <div class="icon-bubble"><i class="fa-solid fa-laptop-code"></i></div>
                     <span>Цифровая грамотность и ИИ</span>
+                    <small>Игры, графика и логика</small>
                 </div>
-                <div class="card-btn" onclick="selectSubject('Робототехника', 'fa-robot')">
-                    <i class="fa-solid fa-robot"></i>
+                <div class="card-btn card-robo" onclick="selectSubject('Робототехника', 'fa-robot')">
+                    <div class="icon-bubble"><i class="fa-solid fa-robot"></i></div>
                     <span>Робототехника</span>
+                    <small>Датчики, схемы и роботы</small>
                 </div>
             </div>
         </div>
@@ -46,50 +49,78 @@
         <!-- ШАГ 2: Выбор класса -->
         <div id="step-2" class="step-page">
             <button class="btn-back" onclick="goToStep(1)"><i class="fa-solid fa-arrow-left"></i> Назад к предметам</button>
-            <h2>Выберите ваш класс</h2>
-            <div class="grid">
-                <div class="card-btn" onclick="selectClass('2 Класс')">
-                    <i class="fa-solid fa-shapes"></i>
+            <h2>Шаг 2. Выбери свой класс</h2>
+            <p class="step-hint">Подсказка: нажми на кнопку со своим номером</p>
+            <div class="grid grid-3">
+                <div class="card-btn card-g2" onclick="selectClass('2 Класс')">
+                    <div class="icon-bubble"><i class="fa-solid fa-shapes"></i></div>
                     <span>2 Класс</span>
+                    <small>Первые шаги</small>
                 </div>
-                <div class="card-btn" onclick="selectClass('3 Класс')">
-                    <i class="fa-solid fa-cubes"></i>
+                <div class="card-btn card-g3" onclick="selectClass('3 Класс')">
+                    <div class="icon-bubble"><i class="fa-solid fa-cubes"></i></div>
                     <span>3 Класс</span>
+                    <small>Новые миссии</small>
                 </div>
-                <div class="card-btn" onclick="selectClass('4 Класс')">
-                    <i class="fa-solid fa-code"></i>
+                <div class="card-btn card-g4" onclick="selectClass('4 Класс')">
+                    <div class="icon-bubble"><i class="fa-solid fa-code"></i></div>
                     <span>4 Класс</span>
+                    <small>Юный инженер</small>
                 </div>
             </div>
         </div>
 
         <!-- ШАГ 3: Ввод одноразового пароля -->
         <div id="step-3" class="step-page">
-            <button class="btn-back" onclick="goToStep(2)"><i class="fa-solid fa-arrow-left"></i> Назад к выбору класса</button>
+            <button class="btn-back" onclick="goToStep(2)"><i class="fa-solid fa-arrow-left"></i> Назад к классам</button>
             <div class="password-box">
-                <h2>Введите одноразовый пароль</h2>
+                <div class="lock-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h2>Шаг 3. Введи код с доски</h2>
                 <div class="timer-badge">
-                    <i class="fa-solid fa-clock"></i> Пароль обновится через: <span id="seconds-left">60</span>с
+                    <i class="fa-solid fa-clock"></i> Обновится через: <span id="seconds-left">60:00</span>
                 </div>
                 <div class="input-group">
-                    <input type="text" id="pass-input" maxlength="6" placeholder="000000" autocomplete="off">
+                    <input type="text" id="pass-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
                 </div>
-                <button class="btn-submit" onclick="verifyPassword()">Войти на урок</button>
-                <div id="error-msg" class="error-msg">Неверный или истекший пароль! Введите актуальный код.</div>
+                <button class="btn-submit" onclick="verifyPassword()">
+                    <i class="fa-solid fa-unlock"></i> Открыть уроки
+                </button>
+                <div id="error-msg" class="error-msg">
+                    <i class="fa-solid fa-circle-exclamation"></i> Код не подошёл. Попроси учителя подсказать актуальный!
+                </div>
             </div>
         </div>
 
         <!-- ШАГ 4: Список уроков -->
         <div id="step-4" class="step-page">
-            <button class="btn-back" onclick="goToStep(3)"><i class="fa-solid fa-lock"></i> Выйти</button>
-            <h2 id="lessons-heading">Уроки</h2>
-            <div class="lessons-grid" id="lessons-container">
-                <!-- Уроки подгружаются динамически -->
+            <div class="step-toolbar">
+                <button class="btn-back" onclick="goToStep(3)"><i class="fa-solid fa-lock"></i> Выйти</button>
+                <button class="btn-chip" type="button" onclick="resetPcNumber()">
+                    <i class="fa-solid fa-desktop"></i> ПК: <span id="pc-badge">не выбран</span>
+                </button>
             </div>
+            <h2 id="lessons-heading">Уроки</h2>
+            <p class="step-hint">Выбирай урок из списка и нажимай «Открыть задание»</p>
+
+            <div class="lessons-toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="lesson-search" placeholder="Поиск по номеру или теме (например, 6 или игра)..." autocomplete="off">
+                    <button type="button" id="clear-search" class="clear-btn" title="Очистить поиск" aria-label="Очистить поиск">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="filter-pills" role="group" aria-label="Фильтр уроков">
+                    <button type="button" class="filter-pill active" data-filter="all">Все</button>
+                    <button type="button" class="filter-pill" data-filter="ready">С заданиями</button>
+                    <button type="button" class="filter-pill" data-filter="exam">Варианты</button>
+                </div>
+            </div>
+
+            <div class="lessons-grid" id="lessons-container"></div>
         </div>
     </div>
 
-    <!-- Подключаем скрипты: сначала данные со ссылками, затем логику приложения -->
     <script src="lessonsData.js"></script>
     <script src="app.js"></script>
 </body>

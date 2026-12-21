@@ -1,12 +1,17 @@
 :root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg: #f8fafc;
+    --primary: #5b5ce6;
+    --primary-hover: #4647d4;
+    --sky: #0ea5e9;
+    --sun: #f59e0b;
+    --mint: #10b981;
+    --coral: #fb7185;
+    --bg-top: #e0f2fe;
+    --bg-mid: #f5f3ff;
+    --bg-bot: #fef9c3;
     --card-bg: #ffffff;
-    --text: #0f172a;
+    --text: #1e293b;
     --text-muted: #64748b;
     --border: #e2e8f0;
-    --accent: #10b981;
 }
 
 * {
@@ -17,7 +22,7 @@
 }
 
 body {
-    background-color: var(--bg);
+    background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
     color: var(--text);
     min-height: 100vh;
     display: flex;
@@ -26,229 +31,219 @@ body {
     padding: 20px;
 }
 
-header {
+.hero {
     text-align: center;
-    margin-bottom: 30px;
-    margin-top: 10px;
+    margin: 8px 0 24px;
 }
 
-header h1 {
-    font-size: 2.2rem;
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.9);
     color: var(--primary);
     font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(91, 92, 230, 0.12);
+    margin-bottom: 10px;
 }
 
-header p {
-    color: var(--text-muted);
-    margin-top: 5px;
+.hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    color: #1e1b4b;
+    font-weight: 900;
+}
+
+.hero p {
+    color: #475569;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 6px;
 }
 
 .container {
     width: 100%;
-    max-width: 900px;
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
-    border: 1px solid var(--border);
+    max-width: 960px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 28px;
+    border-radius: 28px;
+    box-shadow: 0 20px 45px -15px rgba(30, 27, 75, 0.14);
+    border: 2px solid #ffffff;
 }
 
 /* Крошки навигации */
 .breadcrumbs {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 25px;
-    font-size: 0.95rem;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
     color: var(--text-muted);
     background: #f1f5f9;
-    padding: 10px 18px;
-    border-radius: 12px;
+    padding: 10px 16px;
+    border-radius: 16px;
+}
+
+.breadcrumbs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.breadcrumbs span.done {
+    background: #dcfce7;
+    color: #15803d;
 }
 
 .breadcrumbs span.active {
-    color: var(--primary);
-    font-weight: 700;
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(91, 92, 230, 0.25);
 }
 
 .step-page {
     display: none;
-    animation: fadeIn 0.3s ease-in-out forwards;
+    animation: popIn 0.28s ease-out forwards;
 }
 
 .step-page.active {
     display: block;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 h2 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1e1b4b;
     text-align: center;
+    margin-bottom: 6px;
 }
 
-/* Карточки предметов и классов */
+.step-hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+/* Карточки выбора */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 .card-btn {
-    background: var(--card-bg);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 25px 20px;
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 28px 20px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
-.card-btn i {
-    font-size: 2.2rem;
-    color: var(--primary);
+.icon-bubble {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 4px;
 }
+
+.card-digital .icon-bubble { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+.card-robo .icon-bubble { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.card-g2 .icon-bubble { background: linear-gradient(135deg, #34d399, #10b981); }
+.card-g3 .icon-bubble { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+.card-g4 .icon-bubble { background: linear-gradient(135deg, #f472b6, #a855f7); }
 
 .card-btn span {
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.card-btn small {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.92rem;
 }
 
 .card-btn:hover {
+    transform: translateY(-5px);
     border-color: var(--primary);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 16px 28px -10px rgba(91, 92, 230, 0.25);
 }
 
 /* Поле пароля */
 .password-box {
-    max-width: 400px;
+    max-width: 440px;
     margin: 0 auto;
     text-align: center;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 28px 24px;
+}
+
+.lock-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
 }
 
 .timer-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     background: #fef3c7;
-    color: #d97706;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 20px;
-}
-
-.input-group {
-    margin-bottom: 20px;
+    color: #b45309;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin: 12px 0 20px;
 }
 
 .input-group input {
     width: 100%;
-    padding: 15px;
-    font-size: 1.5rem;
+    padding: 16px;
+    font-size: 2rem;
+    font-weight: 800;
     text-align: center;
-    letter-spacing: 6px;
-    border: 2px solid var(--border);
-    border-radius: 12px;
+    letter-spacing: 10px;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
     outline: none;
-    transition: border-color 0.2s;
-}
-
-.input-group input:focus {
-    border-color: var(--primary);
-}
-
-.btn-submit {
-    width: 100%;
-    padding: 15px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.btn-submit:hover {
-    background: var(--primary-hover);
-}
-
-.error-msg {
-    color: #ef4444;
-    margin-top: 10px;
-    font-weight: 600;
-    display: none;
-}
-
-/* Карточки уроков */
-.lessons-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 15px;
-    max-height: 500px;
-    overflow-y: auto;
-    padding-right: 5px;
-}
-
-.lesson-card {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.lesson-title {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--text);
-    line-height: 1.3;
-}
-
-.lesson-btn {
-    background: var(--accent);
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: opacity 0.2s;
-    display: block;
-}
-
-.lesson-btn:hover {
-    opacity: 0.9;
-}
-
-.btn-back {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 15px;
-}
-
-.btn-back:hover {
-    color: var(--text);
-}
+    background: #ffffff;
+    margin-bottom: 16px;
+    transition: border-color 0.2s,
